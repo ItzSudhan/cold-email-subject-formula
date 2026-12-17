@@ -1,0 +1,23 @@
+"""Write the cold-email subject line formula entry to $MAKEFUN_OUTPUT_DIR/entry.txt."""
+import os
+
+LIMIT_CHARS = 280
+LIMIT_WORDS = 40
+
+ENTRY = """Formula: [Similar company] cut [metric] [number] in [timeframe]
+Example: Brightwell cut refunds 18% in 6 weeks
+"""
+
+
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    text = ENTRY.strip() + "\n"
+    if len(text) > LIMIT_CHARS or len(text.split()) >= LIMIT_WORDS:
+        raise SystemExit("entry is over the limits")
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+if __name__ == "__main__":
+    main()
