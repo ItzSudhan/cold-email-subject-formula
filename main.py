@@ -4,8 +4,8 @@ import os
 LIMIT_CHARS = 280
 LIMIT_WORDS = 40
 
-ENTRY = """Formula: [Similar company] cut [metric] [number] in [timeframe]
-Example: Brightwell cut refunds 18% in 6 weeks
+ENTRY = """Formula: Your [their recent change]: how [similar company] [result with a number]
+Example: Your 12 new sales hires: how Fieldline cut ramp time to 3 weeks
 """
 
 
